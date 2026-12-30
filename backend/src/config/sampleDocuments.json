@@ -1,0 +1,103 @@
+{
+  "users": {
+    "_id": "675300000000000000000001",
+    "name": "Alex Morgan",
+    "email": "alex@insightai.dev",
+    "passwordHash": "$2b$12$exampleBcryptHashStoredNeverReturnedByDefault",
+    "company": "InsightAI Labs",
+    "role": "user",
+    "createdAt": "2026-12-06T10:00:00.000Z",
+    "updatedAt": "2026-12-06T10:00:00.000Z"
+  },
+  "products": {
+    "_id": "675300000000000000000010",
+    "name": "PixelCam Pro",
+    "brand": "PixelTech",
+    "category": "Smartphone",
+    "description": "Flagship camera phone with 50MP sensor and 120Hz OLED screen.",
+    "ownerId": "675300000000000000000001",
+    "isCompetitor": false,
+    "createdAt": "2026-12-06T10:05:00.000Z",
+    "updatedAt": "2026-12-06T10:05:00.000Z"
+  },
+  "reviews": {
+    "_id": "675300000000000000000020",
+    "reviewText": "The camera is excellent, battery backup is poor, and the phone is reasonably priced.",
+    "productId": "675300000000000000000010",
+    "userId": "675300000000000000000001",
+    "jobId": "675300000000000000000040",
+    "source": "csv",
+    "reviewDate": "2026-12-05T14:30:00.000Z",
+    "contentHash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+    "createdAt": "2026-12-06T10:10:00.000Z",
+    "updatedAt": "2026-12-06T10:10:00.000Z"
+  },
+  "sentimentresults": {
+    "_id": "675300000000000000000030",
+    "reviewId": "675300000000000000000020",
+    "userId": "675300000000000000000001",
+    "overallSentiment": "Mixed",
+    "confidence": 0.86,
+    "calibratedProbabilities": {
+      "positive": 0.44,
+      "neutral": 0.14,
+      "negative": 0.42
+    },
+    "emotion": {
+      "primary": "Mixed (Admiration & Frustration)",
+      "scores": [
+        { "emotion": "Frustration", "score": 48 },
+        { "emotion": "Joy", "score": 42 }
+      ]
+    },
+    "aspects": [
+      { "aspect": "Camera", "sentiment": "Positive", "confidence": 0.91, "mention": "The camera is excellent" },
+      { "aspect": "Battery", "sentiment": "Negative", "confidence": 0.88, "mention": "battery backup is poor" },
+      { "aspect": "Price", "sentiment": "Neutral", "confidence": 0.84, "mention": "the phone is reasonably priced" }
+    ],
+    "modelName": "ensemble",
+    "modelVersion": "1.0.0",
+    "analyzedAt": "2026-12-06T10:10:02.000Z",
+    "createdAt": "2026-12-06T10:10:02.000Z",
+    "updatedAt": "2026-12-06T10:10:02.000Z"
+  },
+  "analysisjobs": {
+    "_id": "675300000000000000000040",
+    "userId": "675300000000000000000001",
+    "fileName": "pixelcam_q4_reviews.csv",
+    "fileHash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "totalReviews": 250,
+    "processedReviews": 248,
+    "failedReviews": 2,
+    "status": "partial",
+    "errorMessage": null,
+    "createdAt": "2026-12-06T10:09:40.000Z",
+    "updatedAt": "2026-12-06T10:10:15.000Z"
+  },
+  "reports": {
+    "_id": "675300000000000000000050",
+    "userId": "675300000000000000000001",
+    "title": "Q4 PixelCam Intelligence Report",
+    "reportType": "full",
+    "reportData": {
+      "periodLabel": "2026-11-06 to 2026-12-06",
+      "totalReviews": 248,
+      "sentimentDistribution": [
+        { "label": "Positive", "count": 140, "percentage": 56.5 },
+        { "label": "Negative", "count": 62, "percentage": 25.0 },
+        { "label": "Neutral", "count": 28, "percentage": 11.3 },
+        { "label": "Mixed", "count": 18, "percentage": 7.2 }
+      ],
+      "aiSummary": {
+        "executiveSummary": "Customers appreciate Camera and Display. However, Battery is a recurring complaint."
+      }
+    },
+    "fileReference": {
+      "csvUrl": "/api/reports/export/csv?range=30d",
+      "pdfUrl": "/api/reports/export/pdf?range=30d",
+      "format": "both"
+    },
+    "createdAt": "2026-12-06T10:15:00.000Z",
+    "updatedAt": "2026-12-06T10:15:00.000Z"
+  }
+}

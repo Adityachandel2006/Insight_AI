@@ -1,0 +1,166 @@
+{
+  "trained_at_utc": "2026-12-08T19:13:01.599682+00:00",
+  "classification_mode": "three_class_with_aspect_mixed_override",
+  "classes": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "label_encoding": {
+    "negative": 0,
+    "neutral": 1,
+    "positive": 2
+  },
+  "selected_model": "logistic_regression",
+  "selection_criterion": "Validation Macro F1-score (tie-breaker: Validation Accuracy)",
+  "imbalance_handling": {
+    "strategy": "Smoothed inverse-frequency class/sample weighting (w_c = (N/(K*N_c))**power) + ComplementNB",
+    "power_tuned_on_validation": true,
+    "training_class_counts": {
+      "negative": 4170,
+      "neutral": 1648,
+      "positive": 12182
+    },
+    "baseline_unweighted_test_f1_macro": 0.5562,
+    "baseline_unweighted_neutral_recall": 0.0455
+  },
+  "confidence_vs_calibrated_probability": {
+    "calibrated_probability": "Posterior probability P(y=c|x) over {negative, neutral, positive} summing to 1.0 (Platt sigmoid calibration for SVM; multinomial softmax / Naive Bayes likelihoods), evaluated by Brier score & log-loss.",
+    "confidence": "Decision certainty score reflecting top predicted class probability (max_c P(c|x)) paired with probability margin (p_1 - p_2), or aspect conflict certainty when Mixed aspects occur."
+  },
+  "dataset": {
+    "source": "Hugging Face sealuzh/app_reviews (Real Customer App/Software Product Reviews)",
+    "label_mapping": {
+      "1-2 stars": "negative",
+      "3 stars": "neutral",
+      "4-5 stars": "positive"
+    },
+    "split_method": "Deduplicated StratifiedShuffleSplit (60% Train / 20% Validation / 20% Test)",
+    "random_state": 42,
+    "raw_corpus_rows": 288065,
+    "raw_star_distribution": {
+      "1": 39984,
+      "2": 13264,
+      "3": 23196,
+      "4": 37247,
+      "5": 174374
+    },
+    "clean_deduplicated_corpus": {
+      "total": 177470,
+      "counts": {
+        "negative": 41113,
+        "neutral": 16256,
+        "positive": 120101
+      },
+      "proportions": {
+        "negative": 0.2317,
+        "neutral": 0.0916,
+        "positive": 0.6767
+      },
+      "imbalance_ratio_max_to_min": 7.39
+    },
+    "working_sample_size": 30000,
+    "splits": {
+      "train": {
+        "total": 18000,
+        "counts": {
+          "negative": 4170,
+          "neutral": 1648,
+          "positive": 12182
+        },
+        "proportions": {
+          "negative": 0.2317,
+          "neutral": 0.0916,
+          "positive": 0.6768
+        },
+        "imbalance_ratio_max_to_min": 7.39
+      },
+      "validation": {
+        "total": 6000,
+        "counts": {
+          "negative": 1390,
+          "neutral": 550,
+          "positive": 4060
+        },
+        "proportions": {
+          "negative": 0.2317,
+          "neutral": 0.0917,
+          "positive": 0.6767
+        },
+        "imbalance_ratio_max_to_min": 7.38
+      },
+      "test": {
+        "total": 6000,
+        "counts": {
+          "negative": 1390,
+          "neutral": 550,
+          "positive": 4060
+        },
+        "proportions": {
+          "negative": 0.2317,
+          "neutral": 0.0917,
+          "positive": 0.6767
+        },
+        "imbalance_ratio_max_to_min": 7.38
+      }
+    }
+  },
+  "best_hyperparameters": {
+    "vivekn_nb": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_ngram": 2,
+      "alpha": 1.0,
+      "top_k_fraction": 1.0,
+      "mirror_weight": 0.0,
+      "weight_power": 0.65
+    },
+    "naive_bayes": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "alpha": 1.0,
+      "weight_power": 1.0
+    },
+    "complement_nb": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "alpha": 0.5,
+      "norm": true,
+      "weight_power": 0.5
+    },
+    "logistic_regression": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "C": 1.0,
+      "weight_power": 1.0
+    },
+    "svm": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "C": 0.25,
+      "weight_power": 0.65
+    }
+  },
+  "artifacts": {
+    "best_model": "best_model.joblib",
+    "vivekn_nb": "vivekn_nb.joblib",
+    "naive_bayes": "naive_bayes.joblib",
+    "complement_nb": "complement_nb.joblib",
+    "logistic_regression": "logistic_regression.joblib",
+    "svm": "svm.joblib",
+    "tfidf_vectorizer": "tfidf_vectorizer.joblib",
+    "label_encoder": "label_encoder.joblib",
+    "model_config": "model_config.json",
+    "evaluation_results": "evaluation_results.json"
+  }
+}

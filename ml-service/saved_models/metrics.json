@@ -1,0 +1,57 @@
+{
+  "vivekn_nb": {
+    "val_accuracy": 0.7663,
+    "val_f1_macro": 0.6063,
+    "test_accuracy": 0.7675,
+    "test_precision_macro": 0.5962,
+    "test_recall_macro": 0.6149,
+    "test_f1_macro": 0.6042,
+    "neutral_test_f1": 0.2448,
+    "training_samples": 18000,
+    "selected": false
+  },
+  "naive_bayes": {
+    "val_accuracy": 0.7053,
+    "val_f1_macro": 0.5918,
+    "test_accuracy": 0.7077,
+    "test_precision_macro": 0.5874,
+    "test_recall_macro": 0.6346,
+    "test_f1_macro": 0.5925,
+    "neutral_test_f1": 0.2847,
+    "training_samples": 18000,
+    "selected": false
+  },
+  "complement_nb": {
+    "val_accuracy": 0.7465,
+    "val_f1_macro": 0.5708,
+    "test_accuracy": 0.7507,
+    "test_precision_macro": 0.5674,
+    "test_recall_macro": 0.5942,
+    "test_f1_macro": 0.5738,
+    "neutral_test_f1": 0.1937,
+    "training_samples": 18000,
+    "selected": false
+  },
+  "logistic_regression": {
+    "val_accuracy": 0.7435,
+    "val_f1_macro": 0.6087,
+    "test_accuracy": 0.7353,
+    "test_precision_macro": 0.5911,
+    "test_recall_macro": 0.6292,
+    "test_f1_macro": 0.6016,
+    "neutral_test_f1": 0.2779,
+    "training_samples": 18000,
+    "selected": true
+  },
+  "svm": {
+    "val_accuracy": 0.8037,
+    "val_f1_macro": 0.5478,
+    "test_accuracy": 0.8005,
+    "test_precision_macro": 0.6123,
+    "test_recall_macro": 0.5632,
+    "test_f1_macro": 0.5503,
+    "neutral_test_f1": 0.0591,
+    "training_samples": 18000,
+    "selected": false
+  }
+}
